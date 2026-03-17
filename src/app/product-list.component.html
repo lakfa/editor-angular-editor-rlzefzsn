@@ -1,0 +1,27 @@
+<div>
+  <div *ngIf="loading">Chargement...</div>
+  <div *ngIf="!!error">Erreur: {{ error.message }}</div>
+
+  <form [formGroup]="filterForm">
+    <input formControlName="search" placeholder="Rechercher..." />
+    <input formControlName="minPrice" type="number" />
+    <input formControlName="maxPrice" type="number" />
+  </form>
+
+  <div *ngFor="let product of filteredProducts">
+    <div (click)="selectProduct(product)">
+      <img src="{{ product.image }}" style="width:100px; height:100px" />
+      <span>{{ product.title }}</span>
+      <span>{{ product.price }} €</span>
+      <button (click)="deleteProduct(product.id)">Supprimer</button>
+    </div>
+  </div>
+
+  <div *ngIf="flag">
+    <h3>{{ selectedProduct.title }}</h3>
+    <p>{{ selectedProduct.description }}</p>
+    <p>Catégorie: {{ selectedProduct.category }}</p>
+  </div>
+
+  <p>Total: {{ getTotal() }}</p>
+</div>
